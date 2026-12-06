@@ -1,39 +1,103 @@
+<div align="center">
+
+<img src="assets/cover.png" alt="Calculator cover" width="100%" />
+
 # Calculator
 
-This is a simple calculator app that can perform basic arithmetic operations such as addition, subtraction, multiplication, and division. It is built with HTML, CSS, and JavaScript only. No frameworks or libraries are used.
+**A browser calculator in plain HTML, CSS and JavaScript: a 4×4 keypad on a frosted card, decimals and chained expressions with normal operator precedence, and one-tap Clear All.**
 
-## Features
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+</p>
 
-- The calculator has a user-friendly interface with buttons for digits and operators.
-- The calculator can handle decimal numbers and negative numbers.
-- The calculator can display the current expression and the result on the screen.
-- The calculator can clear the current expression or delete the last character with the C and DEL buttons respectively.
-- The calculator can evaluate the current expression with the = button or by pressing the Enter key.
+<a href="https://khaledashraf.vercel.app/en/projects/calculator"><b>Portfolio</b></a> &nbsp;•&nbsp; <a href="https://github.com/KhaledAshrafH/Calculator/issues"><b>Report an Issue</b></a>
 
-## Demo
+</div>
 
-You can try out the calculator app [here](https://khaledashraf.github.io/Calculator/).
+---
 
-## Installation
+## 📖 About
 
-To run the calculator app locally, you need to clone this repo and open the index.html file in your browser. Alternatively, you can use a live server extension in your code editor.
+**Calculator** is a small, dependency-free calculator and one of the first front-end projects in this profile. The keypad is an HTML table of buttons. Each press appends a character to the display, and **=** evaluates the whole expression, so `12+7*3` gives **33**, not 57.
 
-## Usage
+| | |
+|---|---|
+| 🔢 **Keys** | Digits 0–9, `.`, `+`, `-`, `*`, `/`, `=`, **Clear All** |
+| 🧮 **Evaluation** | The full expression at once, with normal operator precedence |
+| 🎨 **Look** | Translucent card centred on a full-screen desk photo, grey keys that darken on hover |
+| 📦 **Dependencies** | None: three files and one image, no build step |
 
-To use the calculator app, you can either click on the buttons with your mouse or use your keyboard. The keyboard mappings are as follows:
+## 📸 Screenshots
 
-- 0-9: Digits
-- +, -, *, /: Operators
-- .: Decimal point
-- -: Negative sign (press twice to toggle)
-- Enter: Evaluate
-- Backspace: Delete
-- Escape: Clear
+| Typing an expression | After **=** |
+|:-:|:-:|
+| <img src="assets/calculator.png" alt="Calculator showing 128*4.5 on the display" width="420" /> | <img src="assets/result.png" alt="Calculator showing the result 576" width="420" /> |
 
-## License
+## 🔄 How It Works
 
-This project is licensed under the MIT License - see the [LICENSE] file for details.
+```mermaid
+flowchart LR
+    A[Key pressed<br/>onclick] --> B["insertElem(key)<br/>append to display"]
+    B --> C{Which key?}
+    C -- digit or operator --> B
+    C -- "=" --> D["Equal()<br/>eval(display text)"]
+    C -- Clear All --> E["Clear()<br/>empty the display"]
+    D --> F[Result shown<br/>and can be extended]
+```
 
-## Author
+The display is read-only (`disabled`), so the keypad is the only input. Because `Equal()` hands the text to JavaScript's `eval()`, the result follows JavaScript number rules:
 
-This project is created by [Khaled Ashraf](https://github.com/KhaledAshrafH). You can contact me at [My Email](5aleda4rf@gmail.com) or follow/add me on [My Facebook](https://www.facebook.com/5aleda4rf/).
+| Typed | Shows | Why |
+|---|---|---|
+| `12+7*3` | `33` | `*` before `+` |
+| `7/2` | `3.5` | Decimal division |
+| `-5*3` | `-15` | A leading `-` makes a negative number |
+| `0.1+0.2` | `0.30000000000000004` | Floating-point rounding |
+| `1/0` | `Infinity` | No divide-by-zero check |
+| `2**10` | `1024` | Two `*` presses make JavaScript's power operator |
+
+## 🛠️ Tech Stack
+
+| Area | Technologies |
+|---|---|
+| **Markup** | HTML5 (keypad built as a table of buttons) |
+| **Styling** | CSS3 (centred translucent card, hover states, full-screen background photo) |
+| **Logic** | Vanilla JavaScript: `insertElem()`, `Equal()`, `Clear()` with inline `onclick` handlers |
+
+## 📁 Project Structure
+
+```text
+Calculator
+├── index.html     # display and keypad (table of buttons)
+├── Style.Css      # card, keys and background
+├── Script.JS      # insertElem(), Equal(), Clear()
+└── Images/1.jpg   # background photo
+```
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/KhaledAshrafH/Calculator.git
+cd Calculator
+```
+
+On **Windows or macOS**, open `index.html` in a browser. On **Linux**, or to host it on GitHub Pages, first give the files the names `index.html` asks for:
+
+```bash
+git mv Style.Css style.tmp && git mv style.tmp style.css
+git mv Script.JS script.tmp && git mv script.tmp script.js
+```
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE.md`](LICENSE.md) for details.
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
