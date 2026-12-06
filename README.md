@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cover.png" alt="Calculator cover" width="100%" />
+<img src="assets/Calculator-cover-rounded.png" alt="Calculator cover" width="100%" />
 
 # Calculator
 
